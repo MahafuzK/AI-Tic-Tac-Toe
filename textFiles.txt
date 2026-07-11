@@ -1,0 +1,25 @@
+void Game::computerMove(){
+    int row;
+    int col;
+    //First priority : Can AI Win ?
+    if(findWinningMove(row,col)){
+        board[row][col]='O';
+        return;
+    }
+
+    //Second priority :Block the player if needed.
+    if(findBlockingMove(row,col)){
+        board[row][col]='O';
+        return;
+    }
+
+    //else play a random move.
+    do{
+        row=rand()%3;
+        col=rand()%3;
+    }
+    while(board[row][col] != ' ');//until an empty cell is found.
+    board[row][col]='O';//place the computers move.
+}
+
+The abive function is of when we had not implemented the minimax algorithm.
